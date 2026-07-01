@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Genie | Restaurant Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ai-gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#cbc3d7",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#783200",
+                      "accent-yellow": "#FACC15",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#673d00",
+                      "inverse-primary": "#6d3bd7",
+                      "primary": "#d0bcff",
+                      "secondary-container": "#ec6a06",
+                      "primary-fixed-dim": "#d0bcff",
+                      "inverse-on-surface": "#283044",
+                      "surface-container": "#171f33",
+                      "on-background": "#dae2fd",
+                      "tertiary-container": "#ca801e",
+                      "on-tertiary-fixed": "#2c1700",
+                      "inverse-surface": "#dae2fd",
+                      "secondary-fixed-dim": "#ffb690",
+                      "background": "#0b1326",
+                      "tertiary-fixed": "#ffdcbb",
+                      "on-secondary": "#552100",
+                      "outline": "#958ea0",
+                      "error": "#ffb4ab",
+                      "surface-dim": "#0b1326",
+                      "bg-secondary": "#111827",
+                      "tertiary": "#ffb869",
+                      "on-tertiary-container": "#3f2300",
+                      "ai-gradient": "linear-gradient(135deg, #8B5CF6 0%, #F97316 100%)",
+                      "surface-container-high": "#222a3d",
+                      "surface-container-low": "#131b2e",
+                      "on-secondary-fixed": "#341100",
+                      "border-subtle": "rgba(255, 255, 255, 0.08)",
+                      "on-tertiary": "#482900",
+                      "surface-card": "#1E293B",
+                      "primary-fixed": "#e9ddff",
+                      "bg-primary": "#0F172A",
+                      "surface-container-highest": "#2d3449",
+                      "on-primary-fixed": "#23005c",
+                      "tertiary-fixed-dim": "#ffb869",
+                      "secondary-fixed": "#ffdbca",
+                      "on-primary-container": "#340080",
+                      "on-secondary-container": "#4a1c00",
+                      "on-primary": "#3c0091",
+                      "on-primary-fixed-variant": "#5516be",
+                      "surface-container-lowest": "#060e20",
+                      "primary-container": "#a078ff",
+                      "surface": "#0b1326",
+                      "surface-tint": "#d0bcff",
+                      "accent-green": "#22C55E",
+                      "outline-variant": "#494454",
+                      "surface-bright": "#31394d",
+                      "on-surface": "#dae2fd",
+                      "secondary": "#ffb690",
+                      "surface-variant": "#2d3449"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Montserrat"],
+                      "body-sm": ["Inter"],
+                      "button": ["Inter"],
+                      "headline-xl": ["Montserrat"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "label-caps": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "button": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md custom-scrollbar">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto bg-surface/70 backdrop-blur-xl border-b border-border-subtle">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Food Genie</span>
+<nav class="hidden md:flex items-center gap-6 ml-8">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Home</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Restaurants</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">AI Features</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Orders</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-high rounded-full px-4 py-2 border border-border-subtle">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" placeholder="Search menu items..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:text-primary transition-all duration-200" data-icon="shopping_cart">shopping_cart</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:text-primary transition-all duration-200" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a professional modern user in a tech environment, sharp focus, cinematic lighting, corporate futuristic aesthetic, deep navy and violet color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKpdKC5bWvRSqD2ECAUtyYKu6GIeZDoCa-5TxsuDxrGIiRRRLN_POY1gUgchMaLRXEiop7QV1jDDjYf0K9TJ32eop03FiIkB4b1utj2TsIhMQxRUFnkbRWsy2nNiD02OBmMqN7XExXwwVELZ5xcEK5lhUE-4GXWNm3bpvfY0aEF9yA2hFdf9Rph90z-hi0RhdPFkU3ZGqztQlilY96OAzQNIrPaYjwqZnd6RVrAWHvVOoR2YDGxCge_txdemHPX7rt6NRkb3dCfbWd"/>
+</div>
+</div>
+</header>
+<main class="pt-[72px]">
+<!-- Hero Banner Section -->
+<section class="relative h-[450px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="High-end, architectural shot of a luxury modern fusion restaurant interior with glowing ambient lighting, brass accents, and large windows overlooking a futuristic cityscape at dusk. Corporate modern style, deep blues and orange accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRcIesvJ3haCQ5c_cr8Cd5TPbemMo-GxsxP7dV76h6CvtCjzbVl1HmBIxjQwEd37amlLF9eNgJDEzFlXXwcMR7WZiPOO_wgQTmP0M3IolbJPv9IRP5KSytX10CCta8BNnV4YytlIem9UE8YhyFdCQ_82ktcqn7t7yCIZ6LHUo_SBBEztjY7H4XkrVU60HRjKS7cGzeW-qStdQSNCccMH48FU2ybV6Jfw0ORy2skrcQh9DiLzdY_gGcZBUgdnZJCUut6awAilAbsSLG')">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative h-full flex flex-col justify-end pb-stack-lg px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full font-label-caps text-label-caps">AI RECOMMENDED</span>
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span>
+<span class="text-on-surface-variant text-sm font-normal">(1.2k+ reviews)</span>
+</div>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white mb-2">Lumina Fusion Lab</h1>
+<p class="text-on-surface-variant flex items-center gap-2 max-w-xl">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span> Modern Asian Fusion • High-Performance Nutrition
+                        </p>
+<p class="text-on-surface-variant flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span> 452 Innovation Drive, Tech District, Neo Tokyo
+                        </p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-6 py-3 border border-border-subtle bg-white/5 backdrop-blur-md rounded-xl hover:bg-white/10 transition-all font-button text-button">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span> Save
+                        </button>
+<button class="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#8B5CF6] to-[#F97316] text-white rounded-xl font-button text-button shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" data-icon="event_seat">event_seat</span> Book a Table
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Navigation and Content -->
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg flex flex-col lg:flex-row gap-stack-lg">
+<!-- Sidebar: Menu Categories -->
+<aside class="lg:w-64 flex-shrink-0">
+<div class="sticky top-[104px] space-y-stack-sm">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest px-4 mb-4">Categories</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 border-l-4 border-primary transition-all font-body-md text-body-md" href="#popular">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span> Popular Picks
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg px-4 py-3 transition-all font-body-md text-body-md" href="#starters">
+<span class="material-symbols-outlined" data-icon="tapas">tapas</span> Starters
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg px-4 py-3 transition-all font-body-md text-body-md" href="#mains">
+<span class="material-symbols-outlined" data-icon="dinner_dining">dinner_dining</span> Main Courses
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg px-4 py-3 transition-all font-body-md text-body-md" href="#bowls">
+<span class="material-symbols-outlined" data-icon="bowl_herbs">beenhere</span> Power Bowls
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg px-4 py-3 transition-all font-body-md text-body-md" href="#drinks">
+<span class="material-symbols-outlined" data-icon="local_bar">local_bar</span> Refreshments
+                        </a>
+</nav>
+<div class="mt-8 p-6 glass-card rounded-2xl ai-glow border-primary/20">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<span class="font-headline-sm text-headline-sm ai-gradient-text">Genie Suggests</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Based on your activity levels today, I recommend the <strong>Miso Glazed Salmon</strong> for optimal recovery.</p>
+<button class="w-full py-2 bg-primary/10 border border-primary/30 text-primary rounded-lg font-button text-button hover:bg-primary/20 transition-all">Quick Add</button>
+</div>
+</div>
+</aside>
+<!-- Main Content: Search and Dish Grid -->
+<section class="flex-grow">
+<div class="flex items-center justify-between mb-8 gap-4">
+<div class="relative flex-grow max-w-xl">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container border border-border-subtle rounded-xl pl-12 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-on-surface" placeholder="Filter through 42 dishes..." type="text"/>
+</div>
+<button class="p-3 border border-border-subtle rounded-xl hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+<!-- Dishes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-stack-lg">
+<!-- Dish Card 1: AI Recommended -->
+<div class="group flex flex-col bg-surface-card border border-border-subtle rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300 ai-glow">
+<div class="relative aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-detail food photography of a Miso Glazed Salmon fillet, perfectly seared with charred edges, garnished with micro-greens and black sesame seeds. Set against a dark, minimalist ceramic plate in a moody, high-end futuristic lighting setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXHg5XKO6VbGOxeyaFs9lNxl6txkYyEkKmWCHV88FLi28-SiUqgdGOkSK-hcZopkqcvn5WD-tQvVd94EhxWSH4cOJ3SVTz2VD5fb26R5vYHqv2lcz3AwTx7M7pzl-wDW-bpsfgmEB440nXG6cEEEVOGpmoX7R1mfC_i_Qn99dvye5qWwM-GMK_iEti0J3TpjH0w44J_Zy_5xgJgATxtfGQ4AEseePfy7aTGKZEIXAkmcNaQRfh05ef0UZnzNqxmIBNwvrxiWfD4z7u"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-primary/90 text-on-primary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase backdrop-blur-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span> AI RECOMMENDED
+                                </span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-white">Miso Seared Glacier Salmon</h3>
+<span class="text-primary font-bold">$28.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Wild-caught Alaskan salmon glazed in 48-hour fermented miso, served with charred bok choy and ginger-infused quinoa.</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">640 kcal</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">42g Protein</span>
+</div>
+<button class="p-3 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Card 2 -->
+<div class="group flex flex-col bg-surface-card border border-border-subtle rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300">
+<div class="relative aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Cyberpunk-inspired food photography of a Wagyu beef slider with neon purple red cabbage slaw and a golden brioche bun. Professional studio lighting with subtle smoke and deep navy background gradients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV1NsC61EkDw5D1vD_Gff-8XtmJsH086BhPurJulxj8SOtkUr0r0TysQ_nqsAjkc-vBvc8agkyXqeireFhHK8wC0ajSkHFArYf4etmMbE7F5fea0p2jT9SmgfQFjmEilL68wRyiCg1so01lwHUbcetjy3cANU51uQlOK7cgVNV4xH_m_80j5rEHotL0M_ESsmuuRXaOZ2ONHymbIofQvIPKYayDCOq1kmTI-F40uqi_V23FpaMI_dggOm5r4QiCTvSTWPuvfUXlJPf"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-white">Nano-Wagyu Sliders</h3>
+<span class="text-primary font-bold">$22.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Grade A5 Wagyu beef topped with pickled purple cabbage, truffle aioli, and micro-wasabi greens on a toasted charcoal bun.</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">820 kcal</span>
+</div>
+<button class="p-3 bg-surface-container-highest text-on-surface-variant rounded-xl flex items-center justify-center hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Card 3 -->
+<div class="group flex flex-col bg-surface-card border border-border-subtle rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300">
+<div class="relative aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant, clean food photography of a Mediterranean-style power bowl featuring edamame, roasted chickpeas, purple kale, and avocado rosettes. Bright, energetic corporate modern lighting with crisp shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKCZaD6M-9X9NBVFk76TZKQ4NFdgqipE9whboFQK7Inh4NzNo4B16Eo1lsqenuMliZ6-LW2wyyn9S1FhOYpq5KqnT-EC20bKAeMYNEN950BDe1g3VeVQ6x1U_-Rhljg-voggZ3IOg26FFtkfqaXYG7RJwQtm8o81RJlCYmL6VvH6_l4NXCRIITcYg_7NslDVCWyq2WJMsjRENdzmVSCfo5Ir6LsYikX9BxkY2rx1PA88B8XOy1hXRLJR8rCkUCszDvKAOZsDsFUOzk"/>
+<div class="absolute top-4 left-4">
+<span class="bg-accent-green/20 text-accent-green border border-accent-green/30 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase backdrop-blur-md">PLANT BASED</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-white">Zenith Macro Bowl</h3>
+<span class="text-primary font-bold">$18.50</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">A vibrant spectrum of nutrients: roasted turmeric cauliflower, edamame, avocado, and pomegranate seeds on Forbidden Rice.</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">510 kcal</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">GF</span>
+</div>
+<button class="p-3 bg-surface-container-highest text-on-surface-variant rounded-xl flex items-center justify-center hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Card 4: AI Recommended -->
+<div class="group flex flex-col bg-surface-card border border-border-subtle rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300 ai-glow">
+<div class="relative aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Stunning artistic close-up of a bowl of ramen with liquid gold egg yolk, thin noodles, and dark rich broth. Shimmering visual effects, cinematic top-down view, futuristic culinary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmhkfI1c_dXmRzUTmtEvSj9WWiVqY-wEBwmvOVgg7X7j4MRLfn59Ryy5Xoo_eJnAf7eG4qL96hURNY9yTiIhjtvj1xUABRVrAjaPGbeTYW2yRJZOdDdZ7de58UbYcXUOXCuNpPKEFaCesMEeQm3RUCw2iT7z51cInCBEpR-96pIZd8nRI-Svp3h9UENlwWmv4Xa2ECsJRJu0CHBkQaX4LHRzLC8g09Io31mAi_F4QsiSYFC8i3_0g1TKBvPOu740q1mVsgFdj2kQUQ"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-primary/90 text-on-primary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase backdrop-blur-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span> AI RECOMMENDED
+                                </span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-white">Quantum Tonkotsu</h3>
+<span class="text-primary font-bold">$24.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">24-hour pork bone broth, thin straight noodles, molecular egg, and hand-torched chashu pork belly with black garlic oil.</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">920 kcal</span>
+</div>
+<button class="p-3 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Card 5 -->
+<div class="group flex flex-col bg-surface-card border border-border-subtle rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300">
+<div class="relative aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist dessert photography of a geometric yuzu matcha cheesecake slice. Soft pastel greens and yellows, sharp architectural edges, elegant fine-dining presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlrRj9FSNw4_XjsFbjpcm_7v5_fEYxUnWxyRsqO0lMpSbkZp3fYDuk9ip-9Gp69mZJwNOycczui52XCxu1APppmKX6vAwB_pLbonsIu4Sz5HcikJ0YU-6cy1EBXt3fw78uAF1b6dXQIXVzQ6sw2SKcXLONg4sjEceMR2ukXY8RZYcpWZAF613VJipn0sfNs-2fkLk3amHd7kAUBvjQL58w6iDCci4EjzhFqzyPprBRDMmdMdSGAl-zntfKlIyAfIp7-11W-71b1fsI"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-white">Yuzu Matcha Prism</h3>
+<span class="text-primary font-bold">$14.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Deconstructed yuzu cheesecake with premium ceremonial grade matcha soil and crystalized honey shards.</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">340 kcal</span>
+</div>
+<button class="p-3 bg-surface-container-highest text-on-surface-variant rounded-xl flex items-center justify-center hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Card 6 -->
+<div class="group flex flex-col bg-surface-card border border-border-subtle rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300">
+<div class="relative aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of a futuristic cocktail with floating botanical elements and dry ice smoke. Glowing orange and violet light, glassmorphic textures, ultra-premium product shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoZtQYNAQBm6RcoOg6r_R42XaCZm3QnyfHbzVcNp_hvRiGHmarY1cy00Xm9BvJGLYoP8UBOrpj7r5zPi3yFVWU-bhjE0ApSnTv5PUFhBwhWNNm6_XZLOqq-OjYQy4jftXp3bWmNrjPDz1EcewswdTPlySx16creazZbuUMnxc8zd25ZFrDT4XIbG2rzW_440tf1AzneWU99jRwICojhs-0ztlMav1CJAF5J1A_UyYXGOzfQyuJQ-ESQaD7O0TvLBgWxUtNK26L4uGM"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-white">Nebula Infusion</h3>
+<span class="text-primary font-bold">$16.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Cold-pressed dragonfruit, sparkling adaptogenic water, and activated charcoal essence with a citrus mist.</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">45 kcal</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded border border-border-subtle uppercase">0% ABV</span>
+</div>
+<button class="p-3 bg-surface-container-highest text-on-surface-variant rounded-xl flex items-center justify-center hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-stack-lg px-gutter grid grid-cols-1 md:grid-cols-4 gap-stack-lg max-w-container-max mx-auto border-t border-border-subtle bg-surface-container-lowest">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface mb-4 block">Food Genie</span>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-6">Empowering high-performance living through AI-driven nutrition and culinary discovery.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">rss_feed</span></a>
+</div>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-caps text-label-caps text-white mb-6 uppercase">Company</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Global Sourcing</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Carbon Neutrality</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-caps text-label-caps text-white mb-6 uppercase">Help &amp; Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Cookie Settings</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" href="#">Refund Policy</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-caps text-label-caps text-white mb-6 uppercase">Stay Updated</h4>
+<div class="flex gap-2 mb-4">
+<input class="bg-surface-container border border-border-subtle rounded-lg px-4 py-2 text-sm flex-grow focus:ring-primary focus:border-primary" placeholder="Enter your email" type="email"/>
+<button class="bg-primary text-on-primary font-button text-button px-4 py-2 rounded-lg hover:brightness-110 transition-all">Join</button>
+</div>
+<p class="text-on-surface-variant text-[12px] leading-relaxed">© 2024 Food Genie AI. All rights reserved. Powered by Generative Nutrition Engines.</p>
+</div>
+</footer>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface/80 backdrop-blur-lg border-t border-border-subtle z-50 flex justify-around items-center py-3">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="text-[10px] font-bold">Discover</span>
+</a>
+<div class="relative -top-6">
+<button class="w-14 h-14 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F97316] text-white flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-background">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for category selection
+        document.querySelectorAll('aside nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('aside nav a').forEach(l => {
+                    l.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-l-4', 'border-primary');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+                });
+                link.classList.add('bg-primary-container', 'text-on-primary-container', 'border-l-4', 'border-primary');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+    </script>
+</body></html>

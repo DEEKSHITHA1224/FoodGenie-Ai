@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Genie | AI-Powered Food Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ai-gradient-text {
+            background: linear-gradient(135deg, #d0bcff 0%, #ffb690 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ai-border-glow:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(to bottom, #d0bcff, transparent);
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#cbc3d7",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#783200",
+                    "accent-yellow": "#FACC15",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "inverse-primary": "#6d3bd7",
+                    "primary": "#d0bcff",
+                    "secondary-container": "#ec6a06",
+                    "primary-fixed-dim": "#d0bcff",
+                    "inverse-on-surface": "#283044",
+                    "surface-container": "#171f33",
+                    "on-background": "#dae2fd",
+                    "tertiary-container": "#ca801e",
+                    "on-tertiary-fixed": "#2c1700",
+                    "inverse-surface": "#dae2fd",
+                    "secondary-fixed-dim": "#ffb690",
+                    "background": "#0b1326",
+                    "tertiary-fixed": "#ffdcbb",
+                    "on-secondary": "#552100",
+                    "outline": "#958ea0",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#0b1326",
+                    "bg-secondary": "#111827",
+                    "tertiary": "#ffb869",
+                    "on-tertiary-container": "#3f2300",
+                    "surface-container-high": "#222a3d",
+                    "surface-container-low": "#131b2e",
+                    "on-secondary-fixed": "#341100",
+                    "border-subtle": "rgba(255, 255, 255, 0.08)",
+                    "on-tertiary": "#482900",
+                    "surface-card": "#1E293B",
+                    "primary-fixed": "#e9ddff",
+                    "bg-primary": "#0F172A",
+                    "surface-container-highest": "#2d3449",
+                    "on-primary-fixed": "#23005c",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "secondary-fixed": "#ffdbca",
+                    "on-primary-container": "#340080",
+                    "on-secondary-container": "#4a1c00",
+                    "on-primary": "#3c0091",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-container-lowest": "#060e20",
+                    "primary-container": "#a078ff",
+                    "surface": "#0b1326",
+                    "surface-tint": "#d0bcff",
+                    "accent-green": "#22C55E",
+                    "outline-variant": "#494454",
+                    "surface-bright": "#31394d",
+                    "on-surface": "#dae2fd",
+                    "secondary": "#ffb690",
+                    "surface-variant": "#2d3449"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Montserrat"],
+                    "body-sm": ["Inter"],
+                    "button": ["Inter"],
+                    "headline-xl": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">Food Genie</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Restaurants</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">AI Features</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Orders</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container rounded-full px-4 py-2 border border-border-subtle">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder:text-on-surface-variant w-32" placeholder="Search dish..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">shopping_cart</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling young adult with subtle high-tech interfaces projected faintly in the background, maintaining a corporate yet friendly and modern aesthetic suitable for a high-end food discovery app. The lighting is crisp and cool-toned with purple and blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdpwBrc95v4Upf1VaMFEexWFmSVUXJBG2VUq5g3yKscd1l0n3QBc6wbaxqPLhFkvnt3hbEoX6sBxH5uYtza6dBUL2JRy2t8HUJDW-hyw1zq3OutHUmX64VGqSTKC07zyf0ZjxU-sCAt22J9XV0oRbZ1C7rIrJOZZqWr1rAUNUtOq0VrqMMvP_sk3Dp6mL2bz1GqUlChxpSbWhWuN9Mz_3YCtq2qW35hMxgAnCHk8YqE3cGgUFt8oflWpcnjbZcziMrf8CfKXqzcFdz"/>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 overflow-hidden">
+
+<div class="max-w-container-max mx-auto px-gutter text-center flex flex-col items-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-primary/20 mb-8 animate-pulse">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label-caps font-label-caps uppercase tracking-widest text-primary">Next-Gen AI Food Discovery</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl max-w-4xl mb-6">
+                Grant Your <span class="ai-gradient-text">Food Wishes</span> <br/>with Pure AI
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+                Beyond searching—discovering. Our neural engines analyze your palate, reviews, and nutritional needs to curate the perfect culinary journey for every craving.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="px-8 py-4 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F97316] text-white font-button text-button shadow-lg shadow-primary/20 flex items-center gap-2 active:scale-95 transition-transform">
+                    Explore Food <span class="material-symbols-outlined">restaurant</span>
+</button>
+<button class="px-8 py-4 rounded-full glass-card border-border-subtle hover:bg-white/5 font-button text-button transition-all duration-200 flex items-center gap-2 active:scale-95">
+                    Try AI <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</div>
+<div class="mt-20 w-full max-w-5xl rounded-2xl overflow-hidden glass-card p-2 border-border-subtle shadow-2xl relative">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+<img class="w-full rounded-xl object-cover h-[400px]" data-alt="A high-resolution, futuristic UI dashboard of a food delivery application displayed on a sleek glass tablet. The interface shows vibrant, high-end food photography of a gourmet Buddha bowl, interactive nutritional graphs with glowing purple accents, and AI-driven restaurant recommendations with elegant glassmorphic effects against a deep navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwmuAX0bFYQXoZxpP80tVbxrH-JphLpKNKcAIOiUAdKcxJ6Km7WsNo-pXIn7jMrcDCxtxepQ1eEembfUm7eQLZgGMNWbtTaHRoD1IX4ryyMs_y2M73o7KvhyqmOX5c7Ac-modSbGbqhR1h5vfJVF8-xE9mu_nPJggPzM9I_IGqBu-xd5Dboe6LYYrisNAFgA-gLvwSgoQHyAff5ExAwGJwl3MCiXXnM8Awjx0Uqb0RvDicBF3MTQvfJaOZWdiXFjtuCRWl9CH8T3dA"/>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="py-stack-lg max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-2">Curated Categories</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Whatever you crave, our Genie delivers.</p>
+</div>
+<a class="text-primary flex items-center gap-1 font-button text-button hover:underline" href="#">View All <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+<!-- Category Item -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full mb-4 overflow-hidden border-2 border-transparent group-hover:border-primary transition-all duration-300 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro photograph of a gourmet wood-fired pizza with bubbling mozzarella, fresh basil, and a thin, charred crust. The lighting is warm and dramatic, highlighting the texture of the dough and the richness of the tomato sauce, set against a dark, professional culinary background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZdwiWQeAtJJgbSEvpSinYA8W-4VfgqHfyJZhrqpEvM1PCYwSMpOKF43Fcmbw1y6b3K22EM61jGGr1kATICkCO-RSyjK0dWjrx8dVNzUg4r5inLxE51XPfw3aB2nI691SPvspwrqzT1NkcNy55rDeAJkpp5PubWynuGlpvf73lQ1vDWsWbXWo6N2C4VIK1HQtoVzvoiveIQY28XBLVV71I3h_VqRUIy1mQOaaFRvRHEBmMlUB_gnrvEcASEr6-XgyJhMJU04J9BF4o"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<h3 class="text-center font-headline-sm text-headline-sm">Pizza</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full mb-4 overflow-hidden border-2 border-transparent group-hover:border-primary transition-all duration-300 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A gourmet artisan burger with melting aged cheddar, caramelized onions, and crisp arugula on a toasted brioche bun. The image is captured with shallow depth of field, emphasizing the juicy texture of the meat and the glossy bun, in a moody, high-contrast dark kitchen aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEynlmfeNJ49-w7zqZpUzkQJ9kTfyKr1s6t2JBflnmYOL3LiNQ1C-yxszqbsOuskV-7EdqHH5jeKFby8kZFuTJqIG_sYbe2XiYKy-A5HUx2xIGG76OS8Fzn867SXsnN4MWfQxYs5M4LpS1l9RAiom1dV74K5Pdsv3ZHPyu_HvUAuAQKJxO8URSjdmwVCa5yOdvxXXB_mzHQOjEop9FW01g8WZzL19TMJNyj_7cbFW-lU27hZ9t9esa9DziAmEcpcPK9jc-oX1Hdec1"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<h3 class="text-center font-headline-sm text-headline-sm">Burger</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full mb-4 overflow-hidden border-2 border-transparent group-hover:border-primary transition-all duration-300 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A vibrant spread of authentic Indian cuisine featuring butter chicken, garlic naan, and saffron rice in copper bowls. The scene is rich with colors like turmeric orange and deep red, with wisps of steam rising, styled in a luxurious, dark-themed fine dining setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF45SCy38MtrefQ_3dPbTh0-kQ42x_p3PD3NylxI53YDWA54YOhzeDmFyZeQf2cDOyxengN2fqtBXy2EARXW5upjHczss2FGGrJnTdkL-HbCA1s8u5iCreCpz441mtXw4Svi9CdQMmLUiCnEYUujhysrBL4uOVgL8iwsQN9MQ44n_QdRyWCz9E2hYinSY9vWS37942sI7HFgnXBVIL3GppCimH6fDmFrlcLUgO5IM6dQzHzsKEjXxziILOOTrttIOesnY0tJd4lCfK"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<h3 class="text-center font-headline-sm text-headline-sm">Indian</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full mb-4 overflow-hidden border-2 border-transparent group-hover:border-primary transition-all duration-300 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Stir-fry Chinese noodles with crisp vegetables and glazed chicken in a dark ceramic bowl. The lighting captures the sheen of the sauce and the fresh green of scallions, presented in a minimalist, modern Asian culinary style with dark navy tones and subtle steam." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7fFdfahBsO0hX4MMeB_NdUlZMZ2XOOpgarm_N4DjaxaOjXrVvgx_Mq7AmN3TUcVbEhZeo3bMzO6exprcL6kMo6XRHLz2dpyx9cktzhyqTyYASOxs80h7D__4Xc2N3chpuQA8IpZDdQUsS5XHjRREQN9xnlVCw9x1I_Ue6d_PI27X1By64l3k0oYrWlj9UecXoYRNej4J3zF18eB0MuUg5uyrdmZ0JxLjQ7eQRG5Yw6dCJVoK9Na4toKvydMe3O9-DNctwTQNookZP"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<h3 class="text-center font-headline-sm text-headline-sm">Chinese</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full mb-4 overflow-hidden border-2 border-transparent group-hover:border-primary transition-all duration-300 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An elegant dessert presentation of a molten lava cake with a scoop of vanilla bean ice cream and fresh raspberries. The dark chocolate texture is rich and gooey, set against a dark slate background with professional lighting that emphasizes the contrast between hot and cold elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAA1PWoyBQmPfJ7QKtO2HzVOQXT1crcj9y7CkblMUZeiV13_hgrTbTVEwQ-VaEOUojUiUIrw-mdBaluF_C9bQck5MlIe0MtVvpa8lAjuC5B8KUAge3QkEPYypGFg1a8NE8s-J6H9eL5fxApZcrfEpT99BYBZBqZ3SFVnoliPC-q50etCLRcI6_BnYkNVGP0YyVWqbPlCNIwq5oWG0phM_Hz-mMWB4cb4f0-51BuDAWXmBI22KMNATstuGVgx8R6mFdOKJ9-4TuW5P3"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<h3 class="text-center font-headline-sm text-headline-sm">Desserts</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full mb-4 overflow-hidden border-2 border-transparent group-hover:border-primary transition-all duration-300 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A nutritional poke bowl with fresh salmon, avocado, edamame, and pickled ginger over brown rice. The colors are bright and fresh, with the light-green avocado and orange salmon popping against a dark, matte bowl in a clean, high-performance lifestyle setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFdeWrmCA5SH9dgAJdhQIZYnvvALjMPao-OE66Hc4MiGV-vDy1ZrnGX7FI7IyG5l0l60KjZ4EotepDFwy5wjGhXgnIH7006TXaj8H21fZo_19mI9eZsrNtZ-VBq-moLwJwuSuQ8RlLeAXyNeBiGaBjWkf9WRmparpJYvIz_LXupIVkIun9hHqh4FSxDK5gjEATlBfh04LdyEs3Fx6EYBg8s4R4Bcs4QE8JfuxOyXHgHmzFSFQqAuE0ceezt51mmGFCMtEnQSHJCPse"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<h3 class="text-center font-headline-sm text-headline-sm">Healthy</h3>
+</div>
+</div>
+</section>
+<!-- Popular Restaurants Section -->
+<section class="py-stack-lg bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-lg text-headline-lg mb-12">Trending Near You</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Restaurant Card -->
+<div class="glass-card rounded-2xl overflow-hidden group ai-border-glow transition-all duration-300">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide-angle shot of a stylish, modern restaurant interior with industrial chic design, warm Edison bulb lighting, and an open kitchen. The atmosphere is sophisticated and bustling, with a dark navy and charcoal color palette, punctuated by elegant furniture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrrmjuHw212T2qoGstKowDMWQ1VIt-Cn6hCIvUueks8wD7Bs0FMigW7fx7EK-KwUqTd0B9fkV-2mo5WPKiMcueNvtdNGbRKSmk5pqPSCKic5Twu3cNbHyoJwdl_u-0FZ_DtM3mZrwlmVbgluhSGnfTXTLrGWy7bKJuHsZkaOq8hj2SKy5Nyu8rzYDdaHTSX4d141wibYZR-3y7INtisSGocWUnIO-NVNxSysK3O3KoiBGigWFRwlFSMfRrBRP9cZtYxWfgn1E12-yC"/>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 border border-border-subtle">
+<span class="material-symbols-outlined text-accent-yellow text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-body-sm">4.8</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-1">Luminary Bistro</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Modern European • 25-35 min</p>
+</div>
+<div class="p-2 rounded-full glass-card border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-label-caps uppercase">Chef's Choice</span>
+<span class="px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-[10px] font-label-caps uppercase">Free Delivery</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden group ai-border-glow transition-all duration-300">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="The exterior of a trendy neon-lit sushi bar at night, reflecting vibrant blue and magenta lights on the wet sidewalk. The aesthetic is futuristic and urban, with a high-contrast dark theme that emphasizes the electric atmosphere and modern Japanese design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFUz3zAM4jszflZGBnGpS3g8_1qekXaSmFgBeUZq4enu3CvKQBpH7-_EhHbfVQggYkZGUUIUnjjP4ZExN6sncsJ3xKIdbRgDQHQglPf4Ba5yNGCwb9gK1plg1Ob05umZVyX0_sIkk5Pn2-rvKAaWEkFKJD12UB_pH6yUpILClGGcEus0zle2Gbzd6e4uv6RI8EcmUwyIJyeD7U8R7cb0sdueZ1NUaSdjCQF0G8B2VOpazCW9y4wmDCd6xDsDC4mGP5o_l5P3QuFBD0"/>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 border border-border-subtle">
+<span class="material-symbols-outlined text-accent-yellow text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-body-sm">4.9</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-1">Neon Sakura</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Premium Sushi • 15-25 min</p>
+</div>
+<div class="p-2 rounded-full glass-card border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-label-caps uppercase">Top Rated</span>
+<span class="px-3 py-1 rounded-full bg-accent-green/10 border border-accent-green/20 text-accent-green text-[10px] font-label-caps uppercase">Sustainable</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden group ai-border-glow transition-all duration-300">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cozy, high-end artisan bakery and café with wooden textures, marble countertops, and a display of perfectly baked golden croissants and pastries. The lighting is soft and inviting, creating a high-fidelity, premium feeling of comfort and craftsmanship in a dark, professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe_gZbD4EvTF4LTxWTsfbig0a2dmYb80ZMQ3h63vMq7sOSzCchsdtRJWyrkxFZxdUsIoo8yHP1Xh-GKLRQmBUvqECGhPGX6cSXSUU1s7BeX3M8kzBBnsyjdcEXQrWaykCGPA7X4uaDiNAguNLQeRmHp8Ereghbj3YPKjoYo51wgBZQE22lqvAu8Emd9IsLmLPhRy6xAciV-QcwxaUiOjdAe-WUxQeWywdmj7lrb6HiW3_ywu1g8_n6lC6-EfahjwQRObGlotV2wZ-W"/>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 border border-border-subtle">
+<span class="material-symbols-outlined text-accent-yellow text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-body-sm">4.7</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-1">Crest Bakeries</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Bakery &amp; Cafe • 20-30 min</p>
+</div>
+<div class="p-2 rounded-full glass-card border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-[10px] font-label-caps uppercase">Trending</span>
+<span class="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-label-caps uppercase">AI Pick</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Food Genie? AI Features -->
+<section class="py-stack-lg relative overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">Why Food Genie?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Proprietary AI technology that understands food better than any human critic.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- AI Feature Card -->
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-primary flex gap-6 hover:translate-x-1 transition-transform">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl">description</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">Dish Description</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">AI-generated sensory descriptions that tell the story of every ingredient, aroma, and texture before you even order.</p>
+</div>
+</div>
+<!-- AI Feature Card -->
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-secondary flex gap-6 hover:translate-x-1 transition-transform">
+<div class="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-3xl">analytics</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">Review Analyzer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our NLP engine processes thousands of reviews instantly to give you the honest "vibe check" and dish recommendations.</p>
+</div>
+</div>
+<!-- AI Feature Card -->
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-accent-green flex gap-6 hover:translate-x-1 transition-transform">
+<div class="w-16 h-16 rounded-2xl bg-accent-green/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-accent-green text-3xl">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">Smart Recommender</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Learns your palate over time to predict what you'll love next, even in cuisines you've never tried before.</p>
+</div>
+</div>
+<!-- AI Feature Card -->
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-accent-yellow flex gap-6 hover:translate-x-1 transition-transform">
+<div class="w-16 h-16 rounded-2xl bg-accent-yellow/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-accent-yellow text-3xl">search_spark</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">Natural Language Search</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Search like a human. Try "Something spicy but light with no cilantro" and let the Genie find the perfect match.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-stack-lg bg-surface-container">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg mb-4">How It Works</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Your perfect meal is just 4 simple steps away.</p>
+</div>
+<div class="relative flex flex-col md:flex-row justify-between gap-12">
+<!-- Connector Line Desktop -->
+<div class="hidden md:block absolute top-10 left-0 w-full h-0.5 bg-gradient-to-r from-primary/10 via-primary to-primary/10 -z-10"></div>
+<!-- Step 1 -->
+<div class="flex-1 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-6 z-10 group-hover:scale-110 transition-transform">
+<span class="font-headline-md text-headline-md text-primary">01</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Describe Wish</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tell the AI what you're craving in plain English or voice.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex-1 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-6 z-10 group-hover:scale-110 transition-transform">
+<span class="font-headline-md text-headline-md text-primary">02</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">AI Matching</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Our Genie scans 10,000+ local menus to find your match.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex-1 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-6 z-10 group-hover:scale-110 transition-transform">
+<span class="font-headline-md text-headline-md text-primary">03</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Seamless Pay</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">One-click secure checkout with multiple payment options.</p>
+</div>
+<!-- Step 4 -->
+<div class="flex-1 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-6 z-10 group-hover:scale-110 transition-transform">
+<span class="font-headline-md text-headline-md text-primary">04</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Real-time Track</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Watch your food wish come true as it travels to your door.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Carousel -->
+<section class="py-stack-lg overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-lg text-headline-lg mb-12 text-center">Loved by Foodies</h2>
+<div class="flex gap-8 transition-transform duration-500 cursor-grab active:cursor-grabbing pb-8" id="testimonial-container">
+<!-- Testimonial 1 -->
+<div class="min-w-full md:min-w-[400px] glass-card p-8 rounded-3xl shrink-0">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a cheerful tech-savvy woman with short dark hair and modern glasses, smiling warmly against a backdrop of a blurred, stylish city cafe. The lighting is soft and golden, highlighting a modern lifestyle aesthetic with high-fidelity detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv07pLiAK2-e-OloxET6YwXs6afOGBEbYSL-pfULwuyd7ciE-vB0tvrWvLFnNqlWsJCmYPRX4eMG1rZx3iYE479BLBw2e7di4s6pzVXOs7ZlxjbtoUthDEGiH0SDYMguWcFcbERx3j9Usf7uC8XSQZbxkMxyW8nKkkwhNxzj9NufRn7E4TzXyhDueUMH7Tiz0SNA6Iv6XnZvg2SaxQStrjSZQYJDxkEtw8TCOrBxF0i9P-_7vBJZdbk35J3LITB8Unc06JuoEhA59V"/>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-sm">Sarah Jenkins</h4>
+<p class="text-on-surface-variant text-xs font-body-sm">Tech Lead at Aero</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"The natural language search is a game changer. I just typed 'comfort food for a rainy day' and it found this amazing ramen place I never knew existed!"</p>
+<div class="mt-6 flex text-accent-yellow">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div></div></div></div></section></body></html>

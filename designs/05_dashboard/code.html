@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Genie | AI-Powered Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Montserrat:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .ai-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ai-gradient-text {
+            background: linear-gradient(135deg, #d0bcff 0%, #ffb690 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1326; }
+        ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d0bcff; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#783200",
+                        "accent-yellow": "#FACC15",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "inverse-primary": "#6d3bd7",
+                        "primary": "#d0bcff",
+                        "secondary-container": "#ec6a06",
+                        "primary-fixed-dim": "#d0bcff",
+                        "inverse-on-surface": "#283044",
+                        "surface-container": "#171f33",
+                        "on-background": "#dae2fd",
+                        "tertiary-container": "#ca801e",
+                        "on-tertiary-fixed": "#2c1700",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#ffb690",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#ffdcbb",
+                        "on-secondary": "#552100",
+                        "outline": "#958ea0",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#0b1326",
+                        "bg-secondary": "#111827",
+                        "tertiary": "#ffb869",
+                        "on-tertiary-container": "#3f2300",
+                        "ai-gradient": "linear-gradient(135deg, #8B5CF6 0%, #F97316 100%)",
+                        "surface-container-high": "#222a3d",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-fixed": "#341100",
+                        "border-subtle": "rgba(255, 255, 255, 0.08)",
+                        "on-tertiary": "#482900",
+                        "surface-card": "#1E293B",
+                        "primary-fixed": "#e9ddff",
+                        "bg-primary": "#0F172A",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary-fixed": "#23005c",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "secondary-fixed": "#ffdbca",
+                        "on-primary-container": "#340080",
+                        "on-secondary-container": "#4a1c00",
+                        "on-primary": "#3c0091",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container-lowest": "#060e20",
+                        "primary-container": "#a078ff",
+                        "surface": "#0b1326",
+                        "surface-tint": "#d0bcff",
+                        "accent-green": "#22C55E",
+                        "outline-variant": "#494454",
+                        "surface-bright": "#31394d",
+                        "on-surface": "#dae2fd",
+                        "secondary": "#ffb690",
+                        "surface-variant": "#2d3449"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Montserrat"],
+                        "body-sm": ["Inter"],
+                        "button": ["Inter"],
+                        "headline-xl": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "button": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-border-subtle px-gutter py-4 flex justify-between items-center max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Food Genie</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Restaurants</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">AI Features</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Orders</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-white/5 rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-on-surface" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution studio portrait of a modern tech-savvy individual with a friendly expression. The lighting is soft and cinematic, with a clean navy blue background that matches the Food Genie corporate modern aesthetic. The style is sharp and realistic, emphasizing a premium user experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATh32s1RqjXS6HjBAMvmUmFbMjqi2QLgpdkCzXSahg3r-yMZyzik8ugQydbgy6qREMPiEKJaBqyDn2uiidJ0CIMdS80vZstjOzrrlSP-W6ZcHZe-QjxS7j3_WO2RKuguMI3a1Os5sxciAIQ9ug5PqEs2WNME-NpMcrZ2CwN_mUivoviFp-XdydIRJStIg0D9kPsrXOKiKRXlI9GyLdDGCnrLsy7PsKcxgd7mGQKM2bClZchAQeDNFq0wNsKGwT8quamAd9m0xm16X6"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-stack-lg min-h-screen">
+<div class="max-w-container-max mx-auto px-gutter">
+<!-- Hero Search Section -->
+<section class="py-stack-lg flex flex-col items-center text-center">
+<h1 class="font-headline-xl text-headline-xl mb-stack-md ai-gradient-text">What are you craving today?</h1>
+<div class="w-full max-w-3xl relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex items-center bg-surface-container border border-border-subtle rounded-xl p-2 shadow-xl">
+<span class="material-symbols-outlined ml-4 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-lg font-body-lg px-4 text-on-surface placeholder:text-on-surface-variant" placeholder="Search dishes, cuisines, or restaurants..." type="text"/>
+<button class="flex items-center gap-2 bg-gradient-to-r from-[#8B5CF6] to-[#F97316] text-white px-6 py-3 rounded-lg font-button text-button shadow-inner hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                            AI Quick Search
+                        </button>
+</div>
+</div>
+</section>
+<!-- Filters -->
+<section class="flex flex-wrap gap-4 mb-stack-lg overflow-x-auto pb-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-border-subtle hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="restaurant">restaurant</span>
+<span class="font-button text-button">Cuisine</span>
+<span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-border-subtle hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+<span class="font-button text-button">Rating</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-border-subtle hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm text-accent-green" data-icon="eco">eco</span>
+<span class="font-button text-button">Veg</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-border-subtle hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="payments">payments</span>
+<span class="font-button text-button">Price</span>
+</button>
+<div class="h-8 w-[1px] bg-border-subtle mx-2"></div>
+<button class="px-4 py-2 rounded-full bg-primary-container/20 text-primary border border-primary/30 hover:bg-primary-container/30 transition-colors">
+<span class="font-button text-button">Reset All</span>
+</button>
+</section>
+<!-- Trending Now (Horizontal Scroll) -->
+<section class="mb-stack-lg">
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg">Trending Now</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">The most talked about AI-curated picks</p>
+</div>
+<a class="text-primary font-button text-button flex items-center gap-1 hover:underline" href="#">
+                        View All <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-4 -mx-4 px-4 snap-x">
+<!-- Trending Card 1 -->
+<div class="min-w-[320px] md:min-w-[400px] snap-start group cursor-pointer">
+<div class="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:border-white/20">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A gourmet fusion dish of truffle ramen with edible gold flakes, served in a sleek black ceramic bowl. The lighting is moody and sophisticated, highlighting the steam rising from the broth. The background is a blurred high-end kitchen with purple and orange ambient glows reflecting the Food Genie AI brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM9N8VKgBOR8X3Ca1y54ryxginq2tv6DD6t6xpMKIPE130NYrlzBRuIkRf-ZtC9Z-TceokVkQyPD35YTdnvkfI-tWsnr4yfTrYl9BRD__xq4h2_5QebRWCWLn6M1Ep5N7OnP5orJ7AVBRlFJ2FklQSe1X9cNPZTiJznEyDQdlJhAn9CCv46V_EwmF2m0OlaUKQBkvlYbPAM8oKi5z6Oy1ep-4qAMfP4KU_fpT1d73pSM14FbQwz-ybaCyCuK5CvvpA9gFYKF06r_3g"/>
+<div class="absolute top-4 right-4 bg-primary px-3 py-1 rounded-full text-on-primary font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span> HOT
+                                </div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm">Neon Noodle Bar</h3>
+<span class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-sm text-body-sm">4.9</span>
+</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant uppercase tracking-wider">Fusion</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant uppercase tracking-wider">30-40 min</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Curated by Genie AI</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="favorite">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trending Card 2 -->
+<div class="min-w-[320px] md:min-w-[400px] snap-start group cursor-pointer">
+<div class="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:border-white/20">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant plate of modern Mediterranean mezze, featuring beet hummus, pistachio falafel, and artisanal flatbread. The composition is artistic and top-down, with bright, high-contrast lighting emphasizing the textures. The scene is set on a dark slate surface with subtle purple neon light reflecting off the edges of the plates." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa1iev-dFw23h1npo0C595O-lB2Oy0kD8yf1OW6ZOjnjeavCrto6JntfwfBU-wihpLUxgqk4B7ZaNYON0aFleSVIkmi2lW6DPiK-arGQEkJuzPRW9EQf4-S3uzwUqOVwEQt9CeZDKr93XSxzknAwGng4Pvc-Ymxmg3dUttdLCxJH1pqvSaWA0nU6PVwbcXKFngDoSmkIsy5bPXMehyhp9tHyImzgeF1cTd7GDY-OxHOAaTZBCpKQaP1Xd8IaZxuNx5zk9HorO9SPZm"/>
+<div class="absolute top-4 right-4 bg-tertiary px-3 py-1 rounded-full text-on-tertiary font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span> POPULAR
+                                </div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm">Azure Mediterranean</h3>
+<span class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-sm text-body-sm">4.7</span>
+</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant uppercase tracking-wider">Healthy</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant uppercase tracking-wider">20-30 min</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">AI Top Rated</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="favorite">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trending Card 3 -->
+<div class="min-w-[320px] md:min-w-[400px] snap-start group cursor-pointer">
+<div class="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:border-white/20">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A decadent dark chocolate lava cake with a molten center, topped with a dusting of shimmering edible galaxy dust. The dessert is presented on a minimalist white plate against a deep navy background. Soft bokeh lights in orange and purple create a futuristic, sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVNILDtHqncJjnKNgszeuY6q6rymcmHlvejuMBfiwHUHVcFADSuFMXDGHNgfnAmiecyjHJYdJMjrkDHOKFlcWlAZtv6LO9QNzPIDJ7tIybsN4JydW1Xs_t4ZeWB1RDRRwg3HkepfQ-AFTk3gaiClA4kZ0YUr6Bk1tTVvh_rZDweKyFAUZQgZdzWj_sao6DORexBRBFkQTP5C-CXzVrbGLPcVZFmUSqIfdOIyqhJsfzfdTwujEWbK3_aRghejSPpdJCS6Jm7mYFU7pf"/>
+<div class="absolute top-4 right-4 bg-primary px-3 py-1 rounded-full text-on-primary font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="auto_fix">auto_fix</span> GENIE CHOICE
+                                </div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm">The Velvet Lab</h3>
+<span class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-sm text-body-sm">4.8</span>
+</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant uppercase tracking-wider">Desserts</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant uppercase tracking-wider">15-25 min</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Smart Recommendation</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="favorite">favorite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Near You (Bento Grid) -->
+<section>
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg">Popular Near You</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Based on your current location in New York</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Restaurant Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer border border-border-subtle hover:border-white/20 transition-all">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A macro shot of a gourmet burger with aged cheddar, caramelized onions, and microgreens, served on a toasted brioche bun. The lighting is cinematic, casting long shadows on a dark wooden surface. Faint purple glowing particles surround the dish, representing AI enhancement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJSaybRX5Z6r5G7QtDgthY9Q4QCH63VfpjvWrH0KOodkcIYUgqOF_RHVxhd3jQnj3lNW5GYVtAVdMwkuKOMf6iPTcGfouXrv13uPTOY4P2dV0XA30NU_0ToNYEBI-Nlsirv0No7j255H4CS4nFJDUrqPsRbIr5IGO7vCSmtCR3pooEhGeC9ZWeNaA6Y8IWZHYlm5GTooMDi82_1hBJl8J6SGzP7yDEX8Pa_GRHrrvc7XdnzSgQEb8A80UN0ZgrLaK0fXxlDZURG1co"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="text-white font-headline-sm text-headline-sm">Stellar Grill</h4>
+<p class="text-white/80 font-body-sm text-body-sm">American • $$ • 1.2 miles away</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md">4.5 (2k+)</span>
+</div>
+<span class="bg-accent-green/10 text-accent-green px-2 py-1 rounded-full text-[10px] font-label-caps uppercase">Free Delivery</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4 line-clamp-2">Best known for their AI-optimized dry-aged beef burgers and truffle-infused fries. Highly recommended by locals.</p>
+<button class="w-full border border-border-subtle hover:bg-white/5 py-2 rounded-lg font-button text-button transition-colors active:scale-95">View Menu</button>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer border border-border-subtle hover:border-white/20 transition-all">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A precise arrangement of sashimi on a sleek black stone plate. The fish is glossy and fresh, accompanied by artistic swirls of wasabi and pickled ginger. The environment is a minimalist, dimly lit sushi bar with sharp architectural lines and a subtle violet backlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAUrXNLf1OtS932qTGn3VYaF_l6zkl_xs-h5jqSJ6ByRBEHDG4S5LQD8tAUcoc_xODWCnTj8gk00pkghVnpW70GSWwaeYY3QgloVwzrR6TT09Fdaqnc0RzgML_P6pdJc99XGMGK0sOK3qwoTqrrbP2FfPdvDZ_X1F-hriKq9BCvGigQAZ0GJEYi69FvfJ0R8GivUmHwiVD3L7jnkarcOXNvib-AgIOl56JRlWqp2jqIbnCtsyasb2gAOXQVeux_QcscxJHVfx29BJg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="text-white font-headline-sm text-headline-sm">Kinetik Sushi</h4>
+<p class="text-white/80 font-body-sm text-body-sm">Japanese • $$$ • 0.5 miles away</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md">4.9 (800+)</span>
+</div>
+<span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-[10px] font-label-caps uppercase">Top Rated</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4 line-clamp-2">Precision-cut sashimi and innovative maki rolls. A futuristic take on traditional Japanese dining experiences.</p>
+<button class="w-full border border-border-subtle hover:bg-white/5 py-2 rounded-lg font-button text-button transition-colors active:scale-95">View Menu</button>
+</div>
+</div>
+<!-- Restaurant Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer border border-border-subtle hover:border-white/20 transition-all">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A large wood-fired oven with a glowing orange interior, baking a Neapolitan pizza with blistered crust and fresh basil. The scene is warm and cozy yet retains a professional culinary polish. The composition focuses on the heat ripples and the vibrant colors of the tomato sauce." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjNxwj1rBtFtdHAxBnxVI0muJAVEIPyOPZ1bjYVMZMnWcm-vu3PFLTLbJiDjs3OhnF-Qnn7gwus3Lalyw4cMbYZsi-_3m9CmcZ1CCRevagUYyd1heYsXJu1yLLeF8256HmVKaBlhuPY2s-Z8NJOxNDgiAX9qRzTXqwERveXkrcF_b-KVTOWuEmIO9ELNNKt7q7f0n3lfd5QXc7KRdk1OB-la7rRdbp69dcZtDMIo5CK_AYqgJ_x8wmm-G_CkkrrxacPIHgQIse8v0F"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="text-white font-headline-sm text-headline-sm">Inferno Pizza</h4>
+<p class="text-white/80 font-body-sm text-body-sm">Italian • $$ • 2.1 miles away</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md">4.6 (1.5k+)</span>
+</div>
+<span class="bg-secondary-container/10 text-secondary-container px-2 py-1 rounded-full text-[10px] font-label-caps uppercase">Fastest</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4 line-clamp-2">Authentic Neapolitan wood-fired pizzas with sustainably sourced ingredients and a 48-hour fermented dough.</p>
+<button class="w-full border border-border-subtle hover:bg-white/5 py-2 rounded-lg font-button text-button transition-colors active:scale-95">View Menu</button>
+</div>
+</div>
+<!-- Restaurant Card 4 -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer border border-border-subtle hover:border-white/20 transition-all">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A close-up of a colorful Thai green curry with bamboo shoots and Thai basil, served in a polished copper bowl. The lighting is bright and fresh, highlighting the creamy texture of the coconut milk. The background features blurred silhouettes of tropical plants and soft violet accent lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdnv9pJ4wHBSSAHFAN8J0tRLiFmEVv2-iTE1DdArUg8dCrh-T3kmX37QNVN_HXJ86q0nptPuvJ4B9Ky3Gt-niRvJhvtL2Dn40cFaUCy7LQNVQ1EmPrSbpsSg8pHkZflCNUjuWON6hCmW7rtSROtUi0YaqyzxRdYwiEURw-HFb-sybEgoToErTm72wU2Em2SBg7mhhZX2PkenfxenHmsa_etj1Hed46d6MkEPPg5-CTiP-EFlyWiPgpwVPQRJfjS7wo7NwREPK6cWFt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="text-white font-headline-sm text-headline-sm">Lotus AI Kitchen</h4>
+<p class="text-white/80 font-body-sm text-body-sm">Thai • $$ • 0.8 miles away</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md">4.8 (1.2k+)</span>
+</div>
+<span class="bg-accent-green/10 text-accent-green px-2 py-1 rounded-full text-[10px] font-label-caps uppercase">Eco Friendly</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4 line-clamp-2">Authentic Thai flavors refined through data-driven ingredient selection to ensure maximum flavor profile balance.</p>
+<button class="w-full border border-border-subtle hover:bg-white/5 py-2 rounded-lg font-button text-button transition-colors active:scale-95">View Menu</button>
+</div>
+</div>
+<!-- Restaurant Card 5 -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer border border-border-subtle hover:border-white/20 transition-all">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern vegan tacos featuring jackfruit carnitas, avocado lime crema, and pickled red onions on blue corn tortillas. The presentation is clean and minimalist on a white marble slab. The lighting is natural and bright with subtle purple neon glow reflected in the marble." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABMct9dUjUx570xn_MYoDcDdgKizDaoffnbW9QXJhcNb9GAH9L6X8jH4YEQXXHLom_gPfcHAcIXmY3LqJfYolkp3e-C5FJmR6gP-WWj8xKrXW1M8SB-f3BMIHf7Jnl4-mbYfTkRhuOKUbY3AR6ORzRS6WlYQcagIDzTcMf6F3AJIdUECbNw2fiyXEonvK8U16BO2kccb6hHzGw4PCJA4AuuAhW2irZXIdsTAJ1XTI0A-8OhsVTGmCV4V7h4-UUOZ5mxhNKK_daoNAS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="text-white font-headline-sm text-headline-sm">Plant Pulse</h4>
+<p class="text-white/80 font-body-sm text-body-sm">Vegan • $$ • 1.5 miles away</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md">4.7 (950+)</span>
+</div>
+<span class="bg-tertiary/10 text-tertiary px-2 py-1 rounded-full text-[10px] font-label-caps uppercase">Trending</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4 line-clamp-2">High-performance plant-based cuisine designed to fuel your lifestyle without compromising on bold, spicy flavors.</p>
+<button class="w-full border border-border-subtle hover:bg-white/5 py-2 rounded-lg font-button text-button transition-colors active:scale-95">View Menu</button>
+</div>
+</div>
+<!-- Restaurant Card 6 -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer border border-border-subtle hover:border-white/20 transition-all">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A slow-cooked beef brisket sandwich with melting cheese and crunchy slaw, served with a side of dark roasted coffee. The setting is a modern industrial cafe with exposed brick and warm Edison bulbs. The atmosphere is cozy yet high-tech, with a sleek digital order screen visible in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCQdlofyiJ80Af7xiLnDsH4Ps_rMCosNzcYLX6ftl0MN_AZy-dGWQafXHSnFxrWMBZXlm3geDtCFY9Rs1yUWcqHy9A06bfX8uLmGslrEd0LaGni48shGI0sUKSAOpINXkvK3zn73KrgtUYnIcZLPgkcJYmJZaFbrtZnRtNNwLGUStA-JKaScv0Y2mzuku_RAFUNBQVhnt4zc4JpqEzUmO0YysF3Xs8gBgE6C8nqwehIngUHQLkLRl_bZwJZX8UqE48-YkMxhGTdR3K"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="text-white font-headline-sm text-headline-sm">Byte & Brew</h4>
+<p class="text-white/80 font-body-sm text-body-sm">Cafe • $ • 0.3 miles away</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1 text-accent-yellow">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md">4.4 (3k+)</span>
+</div>
+<span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-[10px] font-label-caps uppercase">Local Fav</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4 line-clamp-2">Quick, delicious, and reliable. The neighborhood's favorite spot for artisan sandwiches and specialty coffee.</p>
+<button class="w-full border border-border-subtle hover:bg-white/5 py-2 rounded-lg font-button text-button transition-colors active:scale-95">View Menu</button>
+</div>
+</div>
+</div>
+<div class="mt-stack-lg flex justify-center">
+<button class="flex items-center gap-2 bg-surface-container border border-border-subtle px-8 py-4 rounded-xl hover:bg-surface-container-high transition-all group">
+<span class="font-button text-button">Load More Recommendations</span>
+<span class="material-symbols-outlined group-hover:translate-y-1 transition-transform" data-icon="keyboard_double_arrow_down">keyboard_double_arrow_down</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-gutter grid grid-cols-1 md:grid-cols-4 gap-stack-lg max-w-container-max mx-auto border-t border-border-subtle bg-surface-container-lowest">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface block mb-4">Food Genie</span>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                Elevating your culinary lifestyle with the power of artificial intelligence. Discover, prepare, and enjoy high-performance dining experiences.
+            </p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-4 uppercase tracking-widest">Platform</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">AI Recipe Bot</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Merchant Portal</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">API Documentation</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Food Analytics</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-4 uppercase tracking-widest">Community</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Global Sourcing</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Carbon Neutrality</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">User Stories</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-4 uppercase tracking-widest">Legal</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Cookie Settings</a></li>
+</ul>
+</div>
+<div class="col-span-1 md:col-span-4 flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border-subtle mt-8">
+<span class="text-on-surface-variant font-body-sm text-body-sm mb-4 md:mb-0">© 2024 Food Genie AI. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+</a>
+</div>
+</div>
+</footer>
+<!-- FAB for AI Chat (Contextual Home Screen) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#F97316] text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 overflow-hidden">
+<div class="absolute inset-0 ai-shimmer opacity-30"></div>
+<span class="material-symbols-outlined relative z-10 text-3xl" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+<script>
+        // Simple micro-interactions for the search bar
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput.closest('.group');
+
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('scale-[1.02]');
+        });
+
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('scale-[1.02]');
+        });
+
+        // Sticky header behavior
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Genie - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .ai-gradient-bg {
+            background: linear-gradient(135deg, #8B5CF6 0%, #F97316 100%);
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-hover:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .shimmer-border {
+            position: relative;
+        }
+
+        .shimmer-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+            z-index: -1;
+            animation: shimmer 3s infinite linear;
+            border-radius: inherit;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #8B5CF6 !important;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#783200",
+                        "accent-yellow": "#FACC15",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "inverse-primary": "#6d3bd7",
+                        "primary": "#d0bcff",
+                        "secondary-container": "#ec6a06",
+                        "primary-fixed-dim": "#d0bcff",
+                        "inverse-on-surface": "#283044",
+                        "surface-container": "#171f33",
+                        "on-background": "#dae2fd",
+                        "tertiary-container": "#ca801e",
+                        "on-tertiary-fixed": "#2c1700",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#ffb690",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#ffdcbb",
+                        "on-secondary": "#552100",
+                        "outline": "#958ea0",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#0b1326",
+                        "bg-secondary": "#111827",
+                        "tertiary": "#ffb869",
+                        "on-tertiary-container": "#3f2300",
+                        "surface-container-high": "#222a3d",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-fixed": "#341100",
+                        "border-subtle": "rgba(255, 255, 255, 0.08)",
+                        "on-tertiary": "#482900",
+                        "surface-card": "#1E293B",
+                        "primary-fixed": "#e9ddff",
+                        "bg-primary": "#0F172A",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary-fixed": "#23005c",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "secondary-fixed": "#ffdbca",
+                        "on-primary-container": "#340080",
+                        "on-secondary-container": "#4a1c00",
+                        "on-primary": "#3c0091",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container-lowest": "#060e20",
+                        "primary-container": "#a078ff",
+                        "surface": "#0b1326",
+                        "surface-tint": "#d0bcff",
+                        "accent-green": "#22C55E",
+                        "outline-variant": "#494454",
+                        "surface-bright": "#31394d",
+                        "on-surface": "#dae2fd",
+                        "secondary": "#ffb690",
+                        "surface-variant": "#2d3449"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Montserrat"],
+                        "body-sm": ["Inter"],
+                        "button": ["Inter"],
+                        "headline-xl": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "button": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen w-full">
+<main class="flex h-full w-full">
+<!-- Left Side: Illustration Section -->
+<section class="hidden lg:flex lg:w-1/2 h-full bg-surface-container-lowest relative items-center justify-center overflow-hidden border-r border-border-subtle">
+<!-- Background AI Decoration -->
+
+<div class="relative z-10 flex flex-col items-center text-center p-gutter">
+<div class="relative w-[500px] h-[500px] mb-stack-lg">
+<img class="w-full h-full object-contain drop-shadow-[0_0_50px_rgba(139,92,246,0.3)]" data-alt="A sophisticated, high-tech robot with a sleek chrome and matte black finish, standing in a futuristic kitchen. The robot is holding a large, gourmet artisan burger with melting cheese and vibrant vegetables in its highly detailed mechanical hands. The background features soft glowing purple and orange neon lights in a dark mode corporate setting. Professional digital art style with sharp edges and a premium atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3tm9ggjMof2IFNInbFBASzkTeMPZQNsi7waxDrshaUvXUhhnhxubhj23EJuXI4bEz46kbybKjWVeMesLYd5bEM-2M_uhqvY-VIIQ9Z5DzawmSu8ywKoLU1LakqbrmrIXPQRCwrIuznwBesxs2jc9N5thnAc_BZAjVsJc3uK3uD0feOFgcQBn2Mt2WD6h-EOYIi-AoLOn87urLSPUn8tHxalMELxdQwlLX9AJc09rBZQX3L-ks3SaxijZW9oG2RUWsnX3KnKG0qIKM"/>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-stack-sm">
+                    Elevate Your <span class="text-primary italic">Palate</span>
+</h1>
+<p class="text-on-surface-variant font-body-lg max-w-md">
+                    The next generation of AI-powered culinary discovery. Your personal chef, available 24/7.
+                </p>
+</div>
+<!-- Floating Decorative Particles -->
+<div class="absolute bottom-10 left-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute top-20 right-20 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+</section>
+<!-- Right Side: Login Form Section -->
+<section class="w-full lg:w-1/2 h-full flex items-center justify-center bg-bg-primary p-margin-mobile md:p-gutter relative overflow-y-auto">
+<!-- Branding for Mobile -->
+<div class="absolute top-8 left-8 lg:hidden">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Food Genie</span>
+</div>
+<div class="w-full max-w-md glass-panel p-stack-lg rounded-xl glow-hover transition-all duration-500">
+<div class="mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg mb-2">Welcome Back</h2>
+<p class="text-on-surface-variant font-body-sm">Please enter your credentials to access your kitchen.</p>
+</div>
+<!-- Form -->
+<form class="space-y-stack-md" onsubmit="event.preventDefault();">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">mail</span>
+<input class="w-full bg-surface-container-high border-border-subtle text-on-surface py-3 pl-10 pr-4 rounded-lg focus:ring-0 transition-all font-body-sm" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">lock</span>
+<input class="w-full bg-surface-container-high border-border-subtle text-on-surface py-3 pl-10 pr-10 rounded-lg focus:ring-0 transition-all font-body-sm" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-body-md">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between font-body-sm">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-subtle bg-surface-container text-primary focus:ring-offset-background" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors">Remember Me</span>
+</label>
+<a class="text-primary hover:text-primary-fixed-dim transition-colors font-medium" href="#">Forgot Password?</a>
+</div>
+<button class="w-full ai-gradient-bg text-white font-button text-button py-4 rounded-lg font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.98] transition-transform flex items-center justify-center gap-2" type="submit">
+                        Login to Account
+                        <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-4 my-stack-lg">
+<div class="h-[1px] flex-1 bg-border-subtle"></div>
+<span class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest">or continue with</span>
+<div class="h-[1px] flex-1 bg-border-subtle"></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 bg-surface-container-high border border-border-subtle py-3 rounded-lg hover:bg-surface-container-highest transition-colors active:scale-95 duration-200">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp3LXU2Ci8as9L_mNcKN668s1YUS1pt_88WAGQ48nzCcHNQHa7efMSWk636PO7ksPwdpj3ri3j2VdYS23mM7Oz3mBnpUlysSpYep6xngEUlsyl5pwNmEZDgU5BCrBqVNYn-qqgJreydniAaKaI_SmDItI71jHfTCeyP0nWbY-oFYdADN0RIV4Hk-sOLOBXa9xdBsr_ey_BQun6zRUulPJJZhmoP1Dd7jD-JkQ_udC1bEdftatglacp9AvXopz-HTgodRB7ncy_aXIh"/>
+<span class="font-button text-button">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-high border border-border-subtle py-3 rounded-lg hover:bg-surface-container-highest transition-colors active:scale-95 duration-200">
+<svg class="w-5 h-5 fill-on-surface" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+<span class="font-button text-button">Github</span>
+</button>
+</div>
+<div class="mt-stack-lg text-center font-body-sm">
+<span class="text-on-surface-variant">Don't have an account?</span>
+<a class="text-primary hover:text-primary-fixed-dim transition-colors font-semibold ml-1" href="#">Request Early Access</a>
+</div>
+</div>
+<!-- Subtle Glow behind card -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[120px] rounded-full"></div>
+</div>
+<!-- Copyright footer for Login screen -->
+<div class="absolute bottom-6 text-on-surface-variant font-label-caps opacity-50">
+                © 2024 Food Genie AI. Secure Environment.
+            </div>
+</section>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('shimmer-border');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('shimmer-border');
+            });
+        });
+
+        // Toggle password visibility
+        const togglePass = document.querySelector('button span:contains("visibility")')?.parentElement;
+        if (togglePass) {
+            togglePass.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('span');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.innerText = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    icon.innerText = 'visibility';
+                }
+            });
+        }
+
+        // Custom selector for JQuery style contains (vanilla fallback)
+        window.addEventListener('DOMContentLoaded', () => {
+           const spans = document.getElementsByTagName('span');
+           for (let span of spans) {
+              if (span.innerText === 'visibility' && span.classList.contains('material-symbols-outlined')) {
+                 span.parentElement.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        span.innerText = 'visibility_off';
+                    } else {
+                        input.type = 'password';
+                        span.innerText = 'visibility';
+                    }
+                 });
+              }
+           }
+        });
+    </script>
+</body></html>
