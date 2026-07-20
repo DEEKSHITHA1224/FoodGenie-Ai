@@ -150,3 +150,47 @@ export const seedAdmin = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getAllUsers = async (req, res, next) => {
+  try {
+    const users = await userRepository.findAll();
+    res.json({
+      success: true,
+      data: users
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateUserRole = async (req, res, next) => {
+  const { role } = req.body;
+  try {
+    if (!['customer', 'restaurant', 'admin'].includes(role)) {
+      return res.status(400).json({ success: false, message: 'Invalid user role' });
+    }
+    const user = await userRepository.update(req.params.id, { role });
+    res.json({
+      success: true,
+      data: user
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteUser = async (req, res, next) => {
+  try {
+    if (req.params.id === req.user._id.toString()) {
+      return res.status(400).json({ success: false, message: 'Cannot delete yourself' });
+    }
+    await userRepository.delete(req.params.id);
+    res.json({
+      success: true,
+      message: 'User deleted successfully'
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+

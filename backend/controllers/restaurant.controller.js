@@ -84,3 +84,33 @@ export const updateRestaurant = async (req, res, next) => {
     next(error);
   }
 };
+
+export const deleteRestaurant = async (req, res, next) => {
+  try {
+    const restaurant = await restaurantRepository.findById(req.params.id);
+    if (!restaurant) {
+      return res.status(404).json({
+        success: false,
+        message: 'Restaurant not found'
+      });
+    }
+
+    // Verify ownership or admin role
+    const isOwner = restaurant.owner && restaurant.owner._id.toString() === req.user._id.toString();
+    if (!isOwner && req.user.role !== 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Not authorized to delete this restaurant'
+      });
+    }
+
+    await restaurantRepository.delete(req.params.id);
+    res.json({
+      success: true,
+      message: 'Restaurant deleted successfully'
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
