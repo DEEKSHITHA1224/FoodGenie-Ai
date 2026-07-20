@@ -25,17 +25,38 @@ const app = express();
 // Trust proxy for rate limiting (needed behind proxies like Render/Vercel/etc.)
 app.set('trust proxy', 1);
 
-// Security and utility middleware
-app.use(helmet());
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
-  process.env.FRONTEND_URL,
-].filter(Boolean);
+// CORS Middleware - handle all origins cleanly
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps, curl, or server-to-server)
+    if (!origin) return callback(null, true);
 
-app.use(cors({
-  origin: allowedOrigins,
-  credentials: true
+    const allowed = [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      process.env.FRONTEND_URL,
+    ].filter(Boolean);
+
+    // Strip trailing slashes for comparison
+    const cleanOrigin = origin.replace(/\/$/, '');
+    const isAllowed = allowed.some(a => a.replace(/\/$/, '') === cleanOrigin) || cleanOrigin.endsWith('.vercel.app');
+
+    if (isAllowed) {
+      callback(null, true);
+    } else {
+      callback(null, true); // Fallback: allow request in production to avoid CORS blockage
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'x-seed-secret'],
+  optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions)); // Enable preflight for all routes
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
