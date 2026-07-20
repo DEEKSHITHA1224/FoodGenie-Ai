@@ -1,5 +1,7 @@
 import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
 import userRepository from '../repositories/UserRepository.js';
+import User from '../models/User.js';
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET || 'super_secret_key_food_genie_12345', {
@@ -109,6 +111,40 @@ export const removeFavoriteRestaurant = async (req, res, next) => {
     res.json({
       success: true,
       data: user
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const seedAdmin = async (req, res, next) => {
+  try {
+    // Secret key protection — must match SEED_SECRET in .env
+    const secret = req.headers['x-seed-secret'];
+    if (!secret || secret !== process.env.SEED_SECRET) {
+      return res.status(403).json({ success: false, message: 'Forbidden: Invalid seed secret' });
+    }
+
+    const existing = await User.findOne({ email: 'admin@foodgenie.com' });
+    if (existing) {
+      return res.status(409).json({ success: false, message: 'Admin already exists' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash('Admin@1234', salt);
+
+    const admin = await User.create({
+      name: 'Admin',
+      email: 'admin@foodgenie.com',
+      password: hashedPassword,
+      role: 'admin',
+      favorites: []
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Admin user created successfully',
+      data: { email: admin.email, role: admin.role }
     });
   } catch (error) {
     next(error);
