@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Sparkles, Utensils, ArrowRight, Star, FileText, BarChart2, Brain, Search, HelpCircle } from 'lucide-react';
+import FoodGenieLogo from '../components/FoodGenieLogo';
+import HeroIllustration from '../components/HeroIllustration';
 
 const LandingPage = () => {
   const { user } = useAuth();
@@ -53,8 +55,7 @@ const LandingPage = () => {
       {/* TopNavBar */}
       <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-4 bg-background/80 backdrop-blur-xl border-b border-border-subtle">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollToSection('home')}>
-          <Sparkles className="text-primary h-6 w-6 fill-current animate-pulse" />
-          <span className="font-display text-xl font-black tracking-tight">Food Genie</span>
+          <FoodGenieLogo showText={true} className="h-9 w-9" />
         </div>
         <div className="hidden md:flex gap-8 items-center">
           <button 
@@ -134,13 +135,8 @@ const LandingPage = () => {
               Try AI <Sparkles className="h-4 w-4 text-primary fill-current" />
             </button>
           </div>
-          <div className="mt-20 w-full max-w-5xl rounded-2xl overflow-hidden glass-card p-2 border border-border-subtle shadow-2xl relative">
-            <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
-            <img 
-              className="w-full rounded-xl object-cover h-[300px] md:h-[450px]" 
-              alt="Futuristic UI dashboard of a food delivery application displayed on a sleek glass tablet" 
-              src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=1200&auto=format&fit=crop"
-            />
+          <div className="mt-12 w-full max-w-4xl">
+            <HeroIllustration />
           </div>
         </div>
       </section>
